@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/mastercoin-MSC/mastercoin-core/main/doc/mastercoin/assets/mastercoin-logo.svg" alt="Mastercoin" width="136" height="136" /><br />
+  <img src="./mastercoin-logo.svg" alt="Mastercoin" width="136" height="136" /><br />
   Mastercoin
 </h1>
 
