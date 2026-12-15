@@ -22,7 +22,7 @@ That was the HTTP era — everything in the clear. And now, the natural progress
   - **Hybrid Post-Quantum Shielded Layer (`mastercoin-shielded`):** `ML-KEM-768 + X25519` envelopes, 64-bit Bulletproofs, Triptych sender rings, `msc1...` PQ subaddresses, and programmable time-boxed compliance disclosure.
   - **Quantum-Safe Bitcoin (`QSB`):** Hash-based bare-script post-quantum L1 spend authorization (`qs1`/`qsb1`) and public-only multi-GPU fleet grinding, gated at `NEVER_ACTIVATED_BLOCK` on mainnet.
   - **Pair-Agnostic Cross-Chain Atomic Swaps (`mastercoin-swap`):** Trustless `SwapLeg` atomic swaps targeting `BTC/MSC ↔ XMR` first via `secp256k1 ↔ ed25519` cross-curve DLEQ adaptor signatures and extensible across Bitcoin/UTXO, EVM, and Ed25519 chains with zero custodial bridges.
-  - **Zero-Friction Desktop & Commerce (`rust/`):** 0-Download Light Mode (`Mastercoin-Qt -light` & `mastercoin-desktop`), hardened RPC firewall (`mastercoin-proxy`), gasless PSBT fee sponsorship (`mastercoin-sponsor`), and an 11-crate `std`-only Rust workspace with zero external `crates.io` dependencies.
+  - **Zero-Friction Desktop & Commerce (`rust/`):** 0-Download Light Mode (`Mastercoin-Qt -light` & `mastercoin-desktop`), hardened RPC firewall (`mastercoin-proxy`), gasless PSBT fee sponsorship (`mastercoin-sponsor`), and a 12-crate `std`-only Rust workspace with zero external `crates.io` dependencies.
 
 ## Contributing
 
