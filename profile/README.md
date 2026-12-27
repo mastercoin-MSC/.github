@@ -28,6 +28,15 @@ That was the HTTP era — everything in the clear. And now, the natural progress
 
 Contributions are welcome — issues, reviews, and pull requests target `main` on [mastercoin-core](https://github.com/mastercoin-MSC/mastercoin-core) (see [CONTRIBUTING.md](https://github.com/mastercoin-MSC/mastercoin-core/blob/main/CONTRIBUTING.md)). Commits require a DCO sign-off (`git commit -s`). Mainnet consensus compatibility is strictly preserved: new L1 consensus features ship on feature branches behind `NEVER_ACTIVATED_BLOCK` gates until verified and explicitly scheduled.
 
+## Community
+
+The official Mastercoin Discord is [discord.gg/MDj3gHpMA9](https://discord.gg/MDj3gHpMA9) — a permanent invite (never expires, unlimited uses) that lands in `#general`:
+
+- **`#announcements`** — releases, live Signet/mainnet milestones, security advisories (read-only)
+- **`#general`** — introductions, protocol discussion, community Q&A
+- **`#engineering`** — Mastercoin Core, Plonky3 STARK shielded transfers, MCQR post-quantum signatures, trustless swaps, MCP & wallet tooling
+- **`#contributors`** — onboarding, `good first issue` help, PR reviews
+
 ## Security
 
 Please report vulnerabilities privately — see [SECURITY.md](https://github.com/mastercoin-MSC/mastercoin-core/blob/main/SECURITY.md) in `mastercoin-core`, or contact `antonyvo [at] mastercoin.org`. Coordinated disclosure only; do not open public issues for security vulnerabilities.
