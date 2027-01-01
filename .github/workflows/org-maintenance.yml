@@ -1,0 +1,78 @@
+name: Organisation maintenance
+
+on:
+  schedule:
+    - cron: '17 14 * * *'  # daily 9:17 AM EST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print proposed changes without writing the profile or report issue"
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: org-maintenance-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Test and dry-run maintenance
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run tests
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Dry run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/org-maintenance.py --dry-run
+
+  maintain:
+    name: Maintain profile and report findings
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run tests
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Check organisation and publish report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 .github/scripts/org-maintenance.py --dry-run
+          else
+            python3 .github/scripts/org-maintenance.py
+          fi
+      - name: Commit changed profile
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- profile/README.md; then
+            echo "Profile is unchanged; no commit."
+            exit 0
+          fi
+          git add -- profile/README.md
+          git -c user.name=voantony -c user.email=antonyvo@mastercoin.org commit \
+            -s -m "profile: update latest post, milestones and good first issues"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/main
