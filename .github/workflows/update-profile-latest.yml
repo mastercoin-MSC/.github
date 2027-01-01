@@ -1,0 +1,57 @@
+name: Update organisation profile latest post
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-latest-update-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Sync latest update
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Run tests
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
+
+      - name: Read the live Updates feed
+        run: python3 .github/scripts/update-profile-latest.py
+
+      - name: Check that a second run changes nothing
+        run: |
+          cp profile/README.md "$RUNNER_TEMP/README.before"
+          python3 .github/scripts/update-profile-latest.py
+          cmp profile/README.md "$RUNNER_TEMP/README.before"
+          git diff -- profile/README.md
+          git diff --name-only > "$RUNNER_TEMP/changed"
+          if [ -s "$RUNNER_TEMP/changed" ]; then
+            echo changed=true >> "$GITHUB_OUTPUT"
+          fi
+        id: check
+
+      - name: Commit changed profile
+        if: steps.check.outputs.changed == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- profile/README.md
+          git -c user.name=voantony -c user.email=antonyvo@mastercoin.org commit \
+            -s -m "profile: update latest mastercoin.org post"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/main

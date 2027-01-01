@@ -5,6 +5,12 @@
 
 Mastercoin is the original token layer on Bitcoin — the protocol that began with the August 2013 Exodus crowdsale and became the Omni Layer. This organisation is its historic home, and as of December 2026 it is active again.
 
+<!-- latest-update:start -->
+**Latest update:** [Mastercoin enters 2027](https://mastercoin.org/updates/001-entering-2027.html)
+<!-- latest-update:end -->
+
+**Recorded awards:** see [the awards on the Hall of Contributors](https://mastercoin.org/contributors.html#recorded-awards), starting with Alexis (hypothesis-next)
+
 > "The original vision was to take Bitcoin and build on top of it. People who I know who do computer science would recognize the analogy of building protocols on top of each other. For instance, we have ethernet, which is a pretty low-level communication protocol and on top of that we run TCP/IP and on top of that, we run HTTP."
 > — J.R. Willett, inventor of Mastercoin
 
