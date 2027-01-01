@@ -2,7 +2,7 @@ name: Update organisation profile latest post
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 14 * * *'  # daily 9:17 AM EST; run manually after publishing a post
   workflow_dispatch:
   pull_request:
     branches: [main]
