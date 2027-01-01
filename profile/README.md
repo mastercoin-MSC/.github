@@ -34,6 +34,26 @@ That was the HTTP era — everything in the clear. And now, the natural progress
 
 Contributions are welcome — issues, reviews, and pull requests target `main` on [mastercoin-core](https://github.com/mastercoin-MSC/mastercoin-core) (see [CONTRIBUTING.md](https://github.com/mastercoin-MSC/mastercoin-core/blob/main/CONTRIBUTING.md)). Commits require a DCO sign-off (`git commit -s`). Mainnet consensus compatibility is strictly preserved: new L1 consensus features ship on feature branches behind `NEVER_ACTIVATED_BLOCK` gates until verified and explicitly scheduled.
 
+<!-- milestones:start -->
+## Milestones
+
+- [Phase 0: First release (24.1 rc)](https://github.com/mastercoin-MSC/mastercoin-core/milestone/1) — 7 open, 2 closed; no due date
+- [Phase 3: L1 protocol upgrades](https://github.com/mastercoin-MSC/mastercoin-core/milestone/2) — 3 open, 1 closed; no due date
+- [Phase 4: Shielded privacy and audit](https://github.com/mastercoin-MSC/mastercoin-core/milestone/3) — 15 open, 8 closed; no due date
+- [Phase 5: Real economy](https://github.com/mastercoin-MSC/mastercoin-core/milestone/4) — 18 open, 5 closed; no due date
+<!-- milestones:end -->
+
+<!-- good-first-issues:start -->
+## Good first issues
+
+- [Hunt for tests that pass by not running](https://github.com/mastercoin-MSC/mastercoin-core/issues/1174)
+- [Verify a public claim against the code (claims-vs-code sweep)](https://github.com/mastercoin-MSC/mastercoin-core/issues/1173)
+- [Break it: malformed payloads against the freeze/unfreeze decoder](https://github.com/mastercoin-MSC/mastercoin-core/issues/1172)
+- [Break it: shielded pool spent-registry and nullifier paths](https://github.com/mastercoin-MSC/mastercoin-core/issues/1171)
+- [Break it: hunt for a gameable leg in the swap stack](https://github.com/mastercoin-MSC/mastercoin-core/issues/1170)
+- [Call for adversarial review — audit it, break it](https://github.com/mastercoin-MSC/mastercoin-core/issues/299)
+<!-- good-first-issues:end -->
+
 ## Community
 
 The official Mastercoin Discord is [discord.gg/MDj3gHpMA9](https://discord.gg/MDj3gHpMA9) — a permanent invite (never expires, unlimited uses) that lands in `#general`:
